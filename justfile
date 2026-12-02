@@ -1,8 +1,4 @@
 
-# Run a specific day ie. 01
-run day:
+# Run a specific day eg. `just run 01`
+run day="01":
     @go run ./{{ day }}
-
-# Run all the days
-run-all:
-    @go run ./...
