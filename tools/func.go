@@ -64,3 +64,25 @@ func GetFreqs[T comparable](items []T) map[T]int {
 		return acc
 	})
 }
+
+// Filter keeps the items that satisfy f.
+func Filter[T any](items []T, f func(T) bool) []T {
+	return Fold(items, []T{}, func(acc []T, item T) []T {
+		if f(item) {
+			acc = append(acc, item)
+		}
+
+		return acc
+	})
+}
+
+// CountIf counts the items that satisfy f.
+func CountIf[T any](items []T, f func(T) bool) int {
+	return Fold(items, 0, func(acc int, item T) int {
+		if f(item) {
+			acc++
+		}
+
+		return acc
+	})
+}
