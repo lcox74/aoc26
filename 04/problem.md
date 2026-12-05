@@ -81,6 +81,8 @@ barcode is `16` (`3 + 2 + 5 + 4 + 1 + 1`).
 Figure out the fewest number of instructions required to reprint each barcode
 in the list. **What is the total number of required instructions?**
 
+> **Answer:** `7993`
+
 ## Part Two
 
 You give the Elves the barcode printer instructions, but there seems to have
@@ -121,3 +123,5 @@ minimum of `16` instructions, such as `rrovbrgogryybvro`.
 
 **What is the fewest number of instructions required to reprint the single giant
 barcode?**
+
+> **Answer:** `1709`

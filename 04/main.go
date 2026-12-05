@@ -1,92 +1,55 @@
 package main
 
 import (
-	"fmt"
-	"math"
 	"strings"
 
 	fn "github.com/lcox74/aoc26/tools"
 )
 
-const instructions = "roygbv"
+// consolidate returns the length of the pattern that is the shortest
+// repeatable code that can create the inputted barcode.
+func consolidate(barcode string) int {
+	codes := make([]byte, len(barcode))
 
-func check(pattern, barcode string) bool {
-	if pattern == "" {
-		return false
-	}
-
-	n := len(pattern)
-	for i := range barcode {
-		if barcode[i] == '?' {
-			continue
+	check := func(barcode string, code []byte) bool {
+		for i := range code {
+			code[i] = '?'
 		}
 
-		if barcode[i] != pattern[i%n] {
-			return false
-		}
-	}
+		for i := range len(barcode) {
 
-	return true
-}
+			// Check if wildcard
+			c := barcode[i]
+			if c == '?' {
+				continue
+			}
 
-func build(pattern, barcode string) int {
-	fmt.Println(pattern)
-	if check(pattern, barcode) {
-		fmt.Printf("%s -> %s\n", pattern, barcode)
-		return len(pattern)
-	}
-
-	if len(pattern) > len(barcode) {
-		return 0
-	}
-
-	m := math.MaxInt
-	for _, i := range instructions {
-		if barcode[len(pattern)] != byte(i) && barcode[len(pattern)] != '?' {
-			continue
+			// Get the current code position to check if matching the barcode
+			j := i % len(code)
+			if code[j] == '?' {
+				code[j] = c
+			} else if code[j] != c {
+				return false
+			}
 		}
 
-		n := build(pattern+string(i), barcode)
-		if n < m && n != 0 {
-			m = n
+		return true
+	}
+
+	for p := range barcode {
+		if check(barcode, codes[:p+1]) {
+			return p + 1
 		}
 	}
 
-	return m
+	return len(barcode)
 }
 
 func main() {
-	//	input := fn.Input[string]("04/input.txt")
+	input := fn.Input[string]("04/input.txt")
 
-	/*
-		input := []string{
-			"rgbrgbrgbr",
-			"?rv",
-			"o??v???y",
-			"??bg?v??",
-			"??b?????",
-			"???",
-		}
-	*/
-	input := []string{
-		"rro??",
-		"?g",
-		"?g???",
-		"??r?????",
-		"??g?",
-		"??",
-		"yy?v?o",
-		"???v",
-		"b?g??",
-		"?y??v?or",
-		"????r?o",
-		"??",
-		"?????",
-		"?r??v?r",
-	}
-
-	part1 := fn.Fold(fn.Map(input, func(a string) int { return build("", a) }), 0, fn.Add)
-	part2 := build("", strings.Join(input, ""))
+	part1 := fn.Fold(fn.Map(input, consolidate), 0, fn.Add)
+	part2 := consolidate(strings.Join(input, ""))
 
 	fn.Output(part1, part2)
 }

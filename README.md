@@ -8,7 +8,8 @@ who cares.
 | ------ | -------------------- | ------ |
 | **01** | Dusty Shed           | Done   |
 | **02** | Fulminating Farmland | Done   |
-| **03** |                      | Done   |
+| **03** | Foggy Forest         | Done   |
+| **04** | Perilous Pier        | Done   |
 
 > **Note:** I've got the code runable via a `just run [day]` command.
 
