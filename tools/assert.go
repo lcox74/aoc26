@@ -13,3 +13,8 @@ func NoError(err error) {
 		os.Exit(1)
 	}
 }
+
+func Must[T any](v T, err error) T {
+	NoError(err)
+	return v
+}
