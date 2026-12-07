@@ -71,3 +71,5 @@ Fortunately, the Elf who gave you the instructions remembers one important
 detail: they buried it under a giant `X`.
 
 Check your location instructions again. **What are the coordinates of the X?**
+
+> **Answer:** `13630,11827`
