@@ -10,6 +10,7 @@ who cares.
 | **02** | Fulminating Farmland | Done   |
 | **03** | Foggy Forest         | Done   |
 | **04** | Perilous Pier        | Done   |
+| **05** | Rhythmic Factory     | Done   |
 
 > **Note:** I've got the code runable via a `just run [day]` command.
 

@@ -54,11 +54,13 @@ func ParseOp(tok string) Op {
 
 // Reachable returns every value that can be shown on the display at most
 // three button prcesses from the ops list.
-func Reachable(ops []Op) map[int]bool {
+func Reachable(ops []Op, length int) map[int]bool {
 	uniques := map[int]bool{0: true}
 	seq := []int{0}
 
-	for range 3 {
+	// Continue `length` times or continue while there are items in the `seq`
+	// sequence when `length` is -1
+	for p := 0; len(seq) > 0 && (length < 0 || p < length); p++ {
 		next := make([]int, 0, len(seq)*len(ops))
 
 		// Check for each permutation in the sequence
@@ -66,7 +68,15 @@ func Reachable(ops []Op) map[int]bool {
 			for _, op := range ops {
 				// Check if the value has already been calculated, we only
 				// want to add a given operation set once
-				if nv := op(v); !uniques[nv] {
+
+				nv := op(v)
+
+				// Skip anything that exceeds the 4 digit display limit
+				if nv > 9999 {
+					continue
+				}
+
+				if !uniques[nv] {
 					uniques[nv] = true
 					next = append(next, nv)
 				}
@@ -86,11 +96,14 @@ func main() {
 	ops := fn.Map(strings.Fields(input), ParseOp)
 
 	part1 := 0
-	for v := range Reachable(ops) {
+	for v := range Reachable(ops, 3) {
 		part1 += v
 	}
 
 	part2 := 0
+	for v := range Reachable(ops, -1) {
+		part2 += v
+	}
 
 	fn.Output(part1, part2)
 }

@@ -117,3 +117,5 @@ different numbers with any number of button presses. The **sum of every
 distinct number** you could obtain is `35332647`.
 
 **What is the sum of every number reachable in any number of button presses?**
+
+> **Answer:** `40146633`
