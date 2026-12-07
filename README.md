@@ -11,6 +11,7 @@ who cares.
 | **03** | Foggy Forest         | Done   |
 | **04** | Perilous Pier        | Done   |
 | **05** | Rhythmic Factory     | Done   |
+| **06** | Obscured Airfield    | Done   |
 
 > **Note:** I've got the code runable via a `just run [day]` command.
 
