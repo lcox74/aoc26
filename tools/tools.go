@@ -10,6 +10,9 @@ import (
 	"strings"
 )
 
+// Atoi provides a lazy Ascii to Int and panic on failure
+func Atoi(s string) int { return Must(strconv.Atoi(s)) }
+
 func Output(part1, part2 any) {
 	fmt.Printf("\tpart 1: %v\n\tpart 2: %v", part1, part2)
 }

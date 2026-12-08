@@ -12,9 +12,7 @@ func consolidate(barcode string) int {
 	codes := make([]byte, len(barcode))
 
 	check := func(barcode string, code []byte) bool {
-		for i := range code {
-			code[i] = '?'
-		}
+		code = fn.Map(code, func(_ byte) byte { return '?' })
 
 		for i := range len(barcode) {
 

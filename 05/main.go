@@ -17,13 +17,10 @@ type Op func(int) int
 func ParseOp(tok string) Op {
 	tok = strings.TrimSuffix(strings.TrimPrefix(tok, "["), "]")
 
-	// Lazy Ascii to Int
-	atoi := func(s string) int { return fn.Must(strconv.Atoi(s)) }
-
 	switch {
 	// [oct]
 	case tok == "oct":
-		return func(v int) int { return atoi(strconv.FormatInt(int64(v), 8)) }
+		return func(v int) int { return fn.Atoi(strconv.FormatInt(int64(v), 8)) }
 
 	// [bksp]
 	case tok == "bksp":
@@ -31,24 +28,24 @@ func ParseOp(tok string) Op {
 
 	// [*v]
 	case tok[0] == '*':
-		n := atoi(tok[1:])
+		n := fn.Atoi(tok[1:])
 		return func(v int) int { return v * n }
 
 	// [/v]
 	case tok[0] == '/':
-		n := atoi(tok[1:])
+		n := fn.Atoi(tok[1:])
 		return func(v int) int { return v / n }
 	}
 
 	if from, to, ok := strings.Cut(tok, "->"); ok {
 		// [a->b]
 		return func(v int) int {
-			return atoi(strings.ReplaceAll(strconv.Itoa(v), from, to))
+			return fn.Atoi(strings.ReplaceAll(strconv.Itoa(v), from, to))
 		}
 	}
 
 	// [v]
-	n := atoi(tok)
+	n := fn.Atoi(tok)
 	return func(v int) int { return v*10 + n }
 }
 

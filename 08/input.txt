@@ -1,0 +1,4 @@
+Seed: cnksbfmp
+Password start: 1315
+Password length: 16
+
